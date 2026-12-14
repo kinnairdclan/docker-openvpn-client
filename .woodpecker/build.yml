@@ -1,6 +1,10 @@
 steps:
   - name: build
     image: plugins/docker
+    # Every event this repo uses; lists them so CI doesn't run on unexpected ones
+    # (e.g. tags or deployments) and to satisfy Woodpecker's linter
+    when:
+      - event: [push, pull_request, cron, manual]
     settings:
       repo: kinnairdclan/docker-openvpn-client
       tags:
